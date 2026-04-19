@@ -1,0 +1,84 @@
+{
+  "name": "ai-pm-lens",
+  "version": "0.1.0",
+  "description": "Structured rubric for building a PM-lens brief on an AI-native company. Designed for interview preparation and competitive research.",
+  "sections": [
+    {
+      "id": "identity",
+      "label": "Identity",
+      "fields": [
+        { "key": "name", "type": "string", "required": true, "description": "Company name" },
+        { "key": "url", "type": "string", "required": false, "description": "Primary domain" },
+        { "key": "hq", "type": "string", "required": false, "description": "HQ city, country" },
+        { "key": "founded", "type": "string", "required": false, "description": "Founding year" },
+        { "key": "type", "type": "string", "required": true, "description": "Frontier lab | AI-native product | AI infra | AI tooling | AI-leveraged" }
+      ]
+    },
+    {
+      "id": "funding",
+      "label": "Funding & scale",
+      "fields": [
+        { "key": "stage", "type": "string", "required": false, "description": "Most recent round (e.g., Series D)" },
+        { "key": "valuation", "type": "string", "required": false, "description": "Most recent valuation + date" },
+        { "key": "total_raised", "type": "string", "required": false, "description": "Approximate total raised" },
+        { "key": "arr", "type": "string", "required": false, "description": "Reported ARR (flag if approximate)" },
+        { "key": "headcount", "type": "string", "required": false, "description": "Approximate headcount" },
+        { "key": "lead_investors", "type": "array", "required": false, "description": "Lead investors in recent rounds" }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "Founders & key people",
+      "fields": [
+        { "key": "founders", "type": "array", "required": true, "description": "Founders with short bio" },
+        { "key": "notable_hires", "type": "array", "required": false, "description": "Notable executive hires" }
+      ]
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "fields": [
+        { "key": "core_products", "type": "array", "required": true, "description": "Named products with 1-line description" },
+        { "key": "technical_approach", "type": "string", "required": false, "description": "Foundation-model builder vs orchestration vs wrapper" },
+        { "key": "key_customers", "type": "array", "required": false, "description": "Named customers / logos" }
+      ]
+    },
+    {
+      "id": "strategy",
+      "label": "Strategic position",
+      "fields": [
+        { "key": "primary_competitors", "type": "array", "required": true, "description": "Direct competitors" },
+        { "key": "moat_claims", "type": "array", "required": true, "description": "What the company argues is defensible" },
+        { "key": "structural_risks", "type": "array", "required": true, "description": "Main risks to the thesis" }
+      ]
+    },
+    {
+      "id": "pm_lens",
+      "label": "PM lens",
+      "fields": [
+        { "key": "pm_role_shape", "type": "string", "required": true, "description": "What PMing here actually looks like (role structure, team size, reporting)" },
+        { "key": "interview_loop", "type": "string", "required": false, "description": "Known loop format, take-home, distinctive rounds" },
+        { "key": "what_they_weight", "type": "string", "required": true, "description": "What the company weights in candidates" },
+        { "key": "candidate_angle", "type": "string", "required": false, "description": "Your angle for this specific company" }
+      ]
+    },
+    {
+      "id": "recent",
+      "label": "Recent developments",
+      "fields": [
+        { "key": "timeline", "type": "array", "required": true, "description": "Ordered list of recent developments with dates" }
+      ]
+    }
+  ],
+  "sources_policy": {
+    "require_citation_per_finding": true,
+    "prefer_primary_sources": true,
+    "flag_uncertainty": true,
+    "minimum_sources": 3
+  },
+  "style": {
+    "tone": "direct, dense, PM-literate",
+    "length_per_section": "3-6 sentences or a tight bulleted list",
+    "always_flag": "uncertainty, conflicting reports, stale information"
+  }
+}
